@@ -1,0 +1,13 @@
+{
+  "name": "grevillea-doctor",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "seed": "node scripts/seed-sheet.mjs"
+  },
+  "dependencies": {
+    "googleapis": "^155.0.0"
+  }
+}
