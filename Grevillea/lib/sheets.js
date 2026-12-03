@@ -2,13 +2,18 @@ import { google } from 'googleapis';
 
 // The whole "content management system" lives in one Google Sheet with 4 tabs, so a
 // non-technical person can add symptoms/products without touching code or redeploying:
-//   Steps      A stepId | B question
-//   Choices    A stepId | B choiceId | C label | D icon | E nextStepId | F resultKey
+//   Steps      A stepId | B question | C image
+//   Choices    A stepId | B choiceId | C label | D icon | E nextStepId | F resultKey | G image
 //   Diagnoses  A resultKey | B title | C description | D careTips | E image | F keywords
 //              | G seoTitle | H metaDescription | I articleBody | J relatedResultKeys
 //              (F-J are for the Phase 1 blog / Phase 2 LINE OA keyword doc — all optional,
 //              blank rows fall back to the app-card fields B-D)
 //   Products   A key | B resultKey | C name | D shopeeUrl | E image | F priceNote | G clicks
+//
+// Every `image` column above is optional and holds either a full URL or a path to a file
+// kept in this project (public/images/... — see that folder's README), never an uploaded
+// binary. Blank means "no photo yet" — the app falls back to a drawn icon/illustration
+// instead (see RESULT_META/illustrations.js and the icon column on Choices).
 
 const tabs = { steps: 'Steps', choices: 'Choices', diagnoses: 'Diagnoses', products: 'Products' };
 let cache = null; // { at, tree }
@@ -42,14 +47,14 @@ export function safeKey(value) { return /^[a-zA-Z0-9_-]{1,64}$/.test(value || ''
 function buildTree(rows) {
   const steps = {};
   for (const row of rows.stepRows) {
-    const [stepId, question] = row;
+    const [stepId, question, image] = row;
     if (!stepId) continue;
-    steps[stepId] = { question: question || '', choices: [] };
+    steps[stepId] = { question: question || '', image: image || '', choices: [] };
   }
   for (const row of rows.choiceRows) {
-    const [stepId, choiceId, label, icon, nextStepId, resultKey] = row;
+    const [stepId, choiceId, label, icon, nextStepId, resultKey, image] = row;
     if (!stepId || !steps[stepId]) continue;
-    steps[stepId].choices.push({ choiceId: choiceId || '', label: label || '', icon: icon || '', nextStepId: nextStepId || '', resultKey: resultKey || '' });
+    steps[stepId].choices.push({ choiceId: choiceId || '', label: label || '', icon: icon || '', nextStepId: nextStepId || '', resultKey: resultKey || '', image: image || '' });
   }
 
   const diagnoses = {};
@@ -82,8 +87,8 @@ function buildTree(rows) {
 export async function getTree() {
   if (cache && Date.now() - cache.at < cacheMs) return cache.tree;
   const [stepRows, choiceRows, diagnosisRows, productRows] = await Promise.all([
-    readTab(tabs.steps, 'A2:B'),
-    readTab(tabs.choices, 'A2:F'),
+    readTab(tabs.steps, 'A2:C'),
+    readTab(tabs.choices, 'A2:G'),
     readTab(tabs.diagnoses, 'A2:J'),
     readTab(tabs.products, 'A2:F'),
   ]);

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="ภาพประกอบอาการ"><rect width="160" height="120" rx="16" fill="#fbe0dc"/>
+    <rect x="22" y="30" width="26" height="34" rx="3" fill="#c65b2e"/>
+    <rect x="22" y="30" width="26" height="10" rx="3" fill="#a8451f"/>
+    <text x="35" y="52" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">P</text>
+    <path d="M52 47h14" stroke="#a3291d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M62 41l10 12M72 41l-10 12" stroke="#a3291d" stroke-width="3" stroke-linecap="round"/>
+    <path d="M110 40V32" stroke="#4a7c4a" stroke-width="3" stroke-linecap="round"/>
+    <path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" fill="#2b1810" transform="translate(98,38) scale(1.9)"/>
+    <path d="M6 5.5c1 4 .8 9 2 13" stroke="#5a9463" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.85" transform="translate(98,38) scale(1.9)"/></svg>

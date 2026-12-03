@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="ภาพประกอบอาการ"><rect width="160" height="120" rx="16" fill="#fbe0dc"/>
+    <circle cx="128" cy="24" r="8" fill="#e8c65a"/>
+    <path d="M128 10v4M128 34v4M114 24h4M138 24h4M118.5 14.5l3 3M133.5 30.5l3 3M137.5 14.5l-3 3M122.5 30.5l-3 3" stroke="#d9b23a" stroke-width="2" stroke-linecap="round"/>
+    <path d="M80 106V62" stroke="#4a7c4a" stroke-width="3" stroke-linecap="round"/>
+    <path d="M80 58c-17 0-27 14-25 30 1 9 11 16 25 16s24-7 25-16c2-16-8-30-25-30z" fill="#5a9463"/>
+    <path d="M64 68c-6 8-8 18-4 28 4-3 6-9 7-16 1-5 0-9-3-12zM96 68c6 8 8 18 4 28-4-3-6-9-7-16-1-5 0-9 3-12zM80 60c-3 10-3 22 0 32 3-10 3-22 0-32z" fill="#8b4a2b" opacity="0.9"/></svg>

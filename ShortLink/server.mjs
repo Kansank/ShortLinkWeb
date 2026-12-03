@@ -1,10 +1,14 @@
 import { createServer } from 'node:http';
+import { existsSync } from 'node:fs';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { dirname, extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { randomBytes } from 'node:crypto';
+import { isAdmin, login, logout } from './lib/auth.js';
 
 const root = dirname(fileURLToPath(import.meta.url));
+const envFile = join(root, '.env');
+if (existsSync(envFile)) process.loadEnvFile(envFile);
 const publicDir = join(root, 'public');
 const dataFile = join(root, 'data', 'links.json');
 const port = Number(process.env.PORT || 3000);
@@ -68,7 +72,20 @@ const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=u
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
   try {
-    if (req.method === 'GET' && url.pathname === '/api/links') return send(res, 200, JSON.stringify(await getLinks()));
+    if (req.method === 'GET' && url.pathname === '/api/links') {
+      if (!isAdmin(req)) return send(res, 401, JSON.stringify({ error: 'กรุณาเข้าสู่ระบบแอดมิน' }));
+      return send(res, 200, JSON.stringify(await getLinks()));
+    }
+
+    if (req.method === 'GET' && url.pathname === '/api/auth') return send(res, 200, JSON.stringify({ authenticated: isAdmin(req) }));
+    if (req.method === 'POST' && url.pathname === '/api/auth') {
+      const input = await readBody(req);
+      if (!login(req, res, input.password)) return send(res, 401, JSON.stringify({ error: 'รหัสผ่านไม่ถูกต้อง' }));
+      return send(res, 200, JSON.stringify({ authenticated: true }));
+    }
+    if (req.method === 'DELETE' && url.pathname === '/api/auth') { logout(req, res); return send(res, 204, ''); }
+
+    if (url.pathname === '/api/links' && !isAdmin(req)) return send(res, 401, JSON.stringify({ error: 'กรุณาเข้าสู่ระบบแอดมิน' }));
 
     if (req.method === 'POST' && url.pathname === '/api/links') {
       const input = await readBody(req);
@@ -95,9 +112,10 @@ const server = createServer(async (req, res) => {
     }
 
     const deleteMatch = url.pathname.match(/^\/api\/links\/([a-zA-Z0-9_-]+)$/);
-    if (req.method === 'DELETE' && deleteMatch) {
+    const deleteCode = url.searchParams.get('code') || deleteMatch?.[1];
+    if (req.method === 'DELETE' && deleteCode && safeCode(deleteCode)) {
       const deleted = await updateLinks(links => {
-        const index = links.findIndex(link => link.code.toLowerCase() === deleteMatch[1].toLowerCase());
+        const index = links.findIndex(link => link.code.toLowerCase() === deleteCode.toLowerCase());
         if (index === -1) return false;
         links.splice(index, 1);
         return true;

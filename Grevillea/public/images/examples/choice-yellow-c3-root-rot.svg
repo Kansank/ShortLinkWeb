@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="ภาพประกอบอาการ"><rect width="160" height="120" rx="16" fill="#dbeafe"/>
+    <path d="M28 78h104l-8 30H36z" fill="#b98a55"/>
+    <path d="M28 78h104" stroke="#8a6338" stroke-width="2"/>
+    <path d="M64 90c-4 8-2 14 4 18M96 92c5 7 4 14-2 19M80 94v20" stroke="#3b2b1a" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <ellipse cx="64" cy="99" rx="5" ry="4" fill="#2b2118"/>
+    <ellipse cx="96" cy="103" rx="5" ry="4" fill="#2b2118"/>
+    <path d="M80 78V50" stroke="#7a9a6a" stroke-width="3" stroke-linecap="round"/>
+    <ellipse cx="80" cy="46" rx="13" ry="17" fill="#c9a83a" transform="rotate(6 80 46)"/>
+    <g stroke="#8a8a72" stroke-width="1.4" opacity="0.6">
+      <path d="M18 60q4 4 0 8M22 66q4 4 0 8"/>
+    </g></svg>

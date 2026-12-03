@@ -28,46 +28,55 @@ const sheets = google.sheets({ version: 'v4', auth });
 
 const tabs = {
   Steps: [
-    ['stepId', 'question'],
-    ['start', 'ต้นเกรวิเลียมีอาการอะไร?'],
-    ['yellow', 'ใบเหลืองแบบไหน?'],
-    ['spots', 'จุด/สีดำเป็นแบบไหน?'],
-    ['pests', 'ลักษณะแมลง/คราบเป็นแบบไหน?'],
-    ['wilt', 'ดินเป็นยังไง?'],
-    ['noflower', 'ไม่ออกดอกเพราะอะไร?'],
+    // C (image) is optional — a path to a file under public/images/ or a full URL, shown as
+    // a hero photo above the question. Blank = no photo (the usual case). `start` below is
+    // seeded with an example path so you can see the mechanism working immediately — see
+    // public/images/examples/README.md before replacing it with a real photo.
+    ['stepId', 'question', 'image'],
+    ['start', 'ต้นเกรวิเลียมีอาการอะไร?', '/images/examples/example-step.svg'],
+    ['yellow', 'ใบเหลืองแบบไหน?', ''],
+    ['spots', 'จุด/สีดำเป็นแบบไหน?', ''],
+    ['pests', 'ลักษณะแมลง/คราบเป็นแบบไหน?', ''],
+    ['wilt', 'ดินเป็นยังไง?', ''],
+    ['noflower', 'ไม่ออกดอกเพราะอะไร?', ''],
   ],
   Choices: [
-    ['stepId', 'choiceId', 'label', 'icon', 'nextStepId', 'resultKey'],
+    // G (image) is optional, same convention as Steps' image column above — replaces the
+    // small icon badge with a real thumbnail when set. Every choice in `start` (step 1) and
+    // `yellow` (step 2) is seeded with an example path so you can see the mechanism working
+    // immediately on the first two screens — see public/images/examples/README.md.
+    ['stepId', 'choiceId', 'label', 'icon', 'nextStepId', 'resultKey', 'image'],
     // start — icon = glyph name rendered by public/icons.js (not emoji)
-    ['start', 'c1', 'ใบเหลือง', 'leafYellow', 'yellow', ''],
-    ['start', 'c2', 'ใบมีจุด/ดำ หรือกิ่งแห้ง', 'leafSpot', 'spots', ''],
-    ['start', 'c3', 'มีแมลง/คราบเหนียว/ราดำ', 'bug', 'pests', ''],
-    ['start', 'c4', 'ปลายใบไหม้แห้งกรอบ', 'leafBurn', '', 'leaf_scorch'],
-    ['start', 'c5', 'ใบร่วง/ต้นเหี่ยวทั้งต้น', 'wilt', 'wilt', ''],
-    ['start', 'c6', 'ลำต้น/กิ่งมีรูเจาะ มีขุยไม้', 'hole', '', 'stem_borer'],
-    ['start', 'c7', 'ต้นไม่ค่อยออกดอก', 'flowerFade', 'noflower', ''],
+    ['start', 'c1', 'ใบเหลือง', 'leafYellow', 'yellow', '', '/images/examples/example-choice.svg'],
+    ['start', 'c2', 'ใบมีจุด/ดำ หรือกิ่งแห้ง', 'leafSpot', 'spots', '', '/images/examples/choice-start-c2-leaf-spot.svg'],
+    ['start', 'c3', 'มีแมลง/คราบเหนียว/ราดำ', 'bug', 'pests', '', '/images/examples/choice-start-c3-pests.svg'],
+    ['start', 'c4', 'ปลายใบไหม้แห้งกรอบ', 'leafBurn', '', 'leaf_scorch', '/images/examples/choice-start-c4-leaf-scorch.svg'],
+    ['start', 'c5', 'ใบร่วง/ต้นเหี่ยวทั้งต้น', 'wilt', 'wilt', '', '/images/examples/choice-start-c5-wilt.svg'],
+    ['start', 'c6', 'ลำต้น/กิ่งมีรูเจาะ มีขุยไม้', 'hole', '', 'stem_borer', '/images/examples/choice-start-c6-stem-borer.svg'],
+    ['start', 'c7', 'ต้นไม่ค่อยออกดอก', 'flowerFade', 'noflower', '', '/images/examples/choice-start-c7-no-flower.svg'],
     // yellow
-    ['yellow', 'c1', 'เพิ่งออกดอกเสร็จแล้วใบเหลืองตามมา', 'flowerFade', '', 'post_bloom_yellowing'],
-    ['yellow', 'c2', 'เหลืองทั้งใบ เส้นใบเขียว/ซีดทั่วต้น โตช้า', 'sprout', '', 'nutrient_deficiency'],
-    ['yellow', 'c3', 'เหลืองจากโคนขึ้นไป ดินแฉะมีกลิ่นอับ', 'drop', '', 'root_rot'],
-    ['yellow', 'c4', 'ใบไหม้เกรียมทันทีหลังใส่ปุ๋ย', 'flask', '', 'phosphorus_toxicity'],
-    ['yellow', 'c5', 'เหลืองซีด ต้นยืดชะลูดหาแสง', 'cloud', '', 'low_light'],
+    ['yellow', 'c1', 'เพิ่งออกดอกเสร็จแล้วใบเหลืองตามมา', 'flowerFade', '', 'post_bloom_yellowing', '/images/examples/choice-yellow-c1-post-bloom.svg'],
+    ['yellow', 'c2', 'เหลืองทั้งใบ เส้นใบเขียว/ซีดทั่วต้น โตช้า', 'sprout', '', 'nutrient_deficiency', '/images/examples/choice-yellow-c2-nutrient.svg'],
+    ['yellow', 'c3', 'เหลืองจากโคนขึ้นไป ดินแฉะมีกลิ่นอับ', 'drop', '', 'root_rot', '/images/examples/choice-yellow-c3-root-rot.svg'],
+    ['yellow', 'c4', 'ใบไหม้เกรียมทันทีหลังใส่ปุ๋ย', 'flask', '', 'phosphorus_toxicity', '/images/examples/choice-yellow-c4-phosphorus.svg'],
+    ['yellow', 'c5', 'เหลืองซีด ต้นยืดชะลูดหาแสง', 'cloud', '', 'low_light', '/images/examples/choice-yellow-c5-low-light.svg'],
     // spots
-    ['spots', 'c1', 'จุดสีเทา/น้ำตาล/ดำกระจายบนใบ ใบในต้นร่วงก่อน', 'leafSpot', '', 'leaf_spot'],
-    ['spots', 'c2', 'ใบ/กิ่งดำแห้งกรอบ ช่วงหน้าฝนหรือรดน้ำโดนใบ', 'branchDark', '', 'black_leaf_dieback'],
-    ['spots', 'c3', 'เห็นเชื้อราขาวครีมหรือเห็ดสีน้ำผึ้งที่โคนต้น', 'mushroom', '', 'armillaria_root_rot'],
+    ['spots', 'c1', 'จุดสีเทา/น้ำตาล/ดำกระจายบนใบ ใบในต้นร่วงก่อน', 'leafSpot', '', 'leaf_spot', ''],
+    ['spots', 'c2', 'ใบ/กิ่งดำแห้งกรอบ ช่วงหน้าฝนหรือรดน้ำโดนใบ', 'branchDark', '', 'black_leaf_dieback', ''],
+    ['spots', 'c3', 'เห็นเชื้อราขาวครีมหรือเห็ดสีน้ำผึ้งที่โคนต้น', 'mushroom', '', 'armillaria_root_rot', ''],
     // pests
-    ['pests', 'c1', 'ตัวเล็กสีขาว/น้ำตาลเกาะนิ่งตามกิ่งใบ มีคราบเหนียว', 'cotton', '', 'pests'],
-    ['pests', 'c2', 'จุดเล็กสีเหลือง มีใยบางใต้ใบ (หน้าแล้ง)', 'web', '', 'spider_mites'],
-    ['pests', 'c3', 'ใบถูกกัดแหว่งเป็นรู มีตัวหนอน', 'worm', '', 'caterpillars'],
-    ['pests', 'c4', 'คราบดำเหนียวคล้ายเขม่า ถูออกได้', 'soot', '', 'sooty_mold'],
+    ['pests', 'c1', 'ตัวเล็กสีขาว/น้ำตาลเกาะนิ่งตามกิ่งใบ มีคราบเหนียว', 'cotton', '', 'pests', ''],
+    ['pests', 'c2', 'จุดเล็กสีเหลือง มีใยบางใต้ใบ (หน้าแล้ง)', 'web', '', 'spider_mites', ''],
+    ['pests', 'c3', 'ใบถูกกัดแหว่งเป็นรู มีตัวหนอน', 'worm', '', 'caterpillars', ''],
+    ['pests', 'c4', 'คราบดำเหนียวคล้ายเขม่า ถูออกได้', 'soot', '', 'sooty_mold', ''],
     // wilt
-    ['wilt', 'c1', 'ดินแฉะ รดน้ำบ่อย', 'drop', '', 'root_rot'],
-    ['wilt', 'c2', 'ดินแห้ง โดนแดดจัด', 'sun', '', 'leaf_scorch'],
+    ['wilt', 'c1', 'ดินแฉะ รดน้ำบ่อย', 'drop', '', 'root_rot', ''],
+    ['wilt', 'c2', 'ดินแห้ง โดนแดดจัด', 'sun', '', 'leaf_scorch', ''],
+    ['wilt', 'c3', 'เพิ่งย้ายกระถาง/ลงดินใหม่ไม่กี่สัปดาห์ ไม่มีจุด ดินไม่มีกลิ่นเหม็น', 'pot', '', 'transplant_shock', ''],
     // noflower
-    ['noflower', 'c1', 'อยู่ในที่ร่ม/แดดไม่เต็มวัน', 'cloud', '', 'low_light'],
-    ['noflower', 'c2', 'ดินระบายน้ำไม่ดี/แฉะ', 'drop', '', 'root_rot'],
-    ['noflower', 'c3', 'ใส่ปุ๋ยฟอสฟอรัสสูงเป็นประจำ', 'flask', '', 'phosphorus_toxicity'],
+    ['noflower', 'c1', 'อยู่ในที่ร่ม/แดดไม่เต็มวัน', 'cloud', '', 'low_light', ''],
+    ['noflower', 'c2', 'ดินระบายน้ำไม่ดี/แฉะ', 'drop', '', 'root_rot', ''],
+    ['noflower', 'c3', 'ใส่ปุ๋ยฟอสฟอรัสสูงเป็นประจำ', 'flask', '', 'phosphorus_toxicity', ''],
   ],
   Diagnoses: [
     // F-J (keywords/seoTitle/metaDescription/articleBody/relatedResultKeys) are new columns for
@@ -116,6 +125,9 @@ const tabs = {
     ['stem_borer', 'หนอนเจาะลำต้น/กิ่ง',
       'พบรูเจาะเล็กๆ ที่ลำต้นหรือกิ่ง มีขุยไม้หรือมูลแมลงเป็นผงติดอยู่ปากรู กิ่งส่วนปลายจากรูเจาะมักแห้งตายเป็นจุดๆ',
       'ตัดกิ่งที่ถูกทำลายมากออกและเผาทำลาย ฉีดสารกำจัดแมลงเข้าไปในรูเจาะโดยตรงตามฉลาก และทาปูนขาวหรือสารป้องกันที่โคนต้นเพื่อป้องกันการเจาะซ้ำ', '', '', '', '', '', ''],
+    ['transplant_shock', 'ต้นเหี่ยวจากการย้ายปลูกใหม่ (Transplant Shock)',
+      'ใบเหี่ยว/ใบร่วง/ใบตกภายในไม่กี่สัปดาห์แรกหลังย้ายกระถางหรือลงดินใหม่ ไม่มีจุด ไม่มีกลิ่นดินเหม็น มักหายเองถ้าดูแลถูกวิธีช่วงตั้งตัว รากฝอยของเกรวิลเลียเป็นรากผิวดิน (proteoid root) และไม่พึ่งพาเชื้อรา mycorrhiza เหมือนพืชทั่วไป จึงต้องสร้างระบบรากดูดอาหารขึ้นใหม่เกือบทั้งหมดหลังย้าย',
+      'ปลูกบนโคกดินยกสูงให้ระบายน้ำดี แช่รากให้ชุ่มก่อนปลูก รบกวนตุ้มรากให้น้อยที่สุด พรางแสง 2-3 สัปดาห์แรก ไม่ใส่ปุ๋ยตอนปลูก รดน้ำลึกแต่ปล่อยผิวดินแห้งสลับ (ห้ามแฉะ)', '', 'ใบเหี่ยวหลังย้ายปลูก,เพิ่งย้ายกระถางใบเหี่ยว,ต้นเหี่ยวหลังลงดินใหม่,ใบร่วงหลังย้ายต้น,ปลูกใหม่ใบเหี่ยว', '', '', '', ''],
   ],
   Products: [
     ['key', 'resultKey', 'name', 'shopeeUrl', 'image', 'priceNote', 'clicks'],
@@ -133,6 +145,7 @@ const tabs = {
     ['p12', 'sooty_mold', 'น้ำยาล้างใบ/สบู่กำจัดแมลง', 'https://s.shopee.co.th/xxxxxxx', '', '~80 บาท', 0],
     ['p13', 'leaf_scorch', 'ตาข่ายพรางแสง 60%', 'https://s.shopee.co.th/xxxxxxx', '', '~150 บาท', 0],
     ['p14', 'stem_borer', 'สารกำจัดแมลงชนิดดูดซึม', 'https://s.shopee.co.th/xxxxxxx', '', '~140 บาท', 0],
+    ['p15', 'transplant_shock', 'ฮอร์โมนเร่งราก NAA/IBA สำหรับไม้ย้ายปลูก', 'https://s.shopee.co.th/xxxxxxx', '', '~65 บาท', 0],
   ],
 };
 

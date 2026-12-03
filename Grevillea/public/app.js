@@ -1,4 +1,5 @@
 import { iconBadge, iconMarkup, RESULT_META, SEVERITY_LABEL } from './icons.js';
+import { illustrationMarkup } from './illustrations.js';
 import { addEntry, addCheckin, listEntries, getEntry, removeEntry, clearAll, formatWhen } from './history.js';
 
 const app = document.getElementById('app');
@@ -23,8 +24,45 @@ function el(tag, className, text) {
   return node;
 }
 
+// Swaps the screen and resets scroll position — without this, navigating deep into the
+// decision tree on a long result page leaves the next screen scrolled halfway down.
+function mount(node) {
+  node.classList.add('fade-in');
+  app.replaceChildren(node);
+  window.scrollTo(0, 0);
+}
+
 function renderError(message) {
-  app.replaceChildren(el('p', 'error', message));
+  const wrap = el('div', 'error');
+  wrap.appendChild(iconBadge('warningTriangle', { size: 40 }));
+  wrap.appendChild(el('p', null, message));
+  const retry = el('button', 'restart', 'ลองใหม่อีกครั้ง');
+  retry.addEventListener('click', start);
+  wrap.appendChild(retry);
+  mount(wrap);
+}
+
+// Tries public/images/<resultKey>.{jpg,jpeg,png,webp} in order (see that folder's README) —
+// no Sheet or code change needed to add a real photo, just drop the file in and deploy.
+// Calls onNotFound() if none of the extensions exist.
+const LOCAL_PHOTO_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp'];
+
+function loadLocalPhoto(container, resultKey, alt, onNotFound) {
+  let extensionIndex = 0;
+  const img = document.createElement('img');
+  img.className = 'diagnosis-photo';
+  img.alt = alt;
+  img.onerror = () => {
+    extensionIndex += 1;
+    if (extensionIndex < LOCAL_PHOTO_EXTENSIONS.length) {
+      img.src = `/images/${resultKey}.${LOCAL_PHOTO_EXTENSIONS[extensionIndex]}`;
+    } else {
+      img.remove();
+      onNotFound();
+    }
+  };
+  img.src = `/images/${resultKey}.${LOCAL_PHOTO_EXTENSIONS[0]}`;
+  container.appendChild(img);
 }
 
 function renderStep(tree, stepId) {
@@ -38,12 +76,33 @@ function renderStep(tree, stepId) {
   nav.appendChild(el('span', 'step-progress', `ขั้นที่ ${stepStack.length + 1}`));
   wrap.appendChild(nav);
 
+  // Optional hero photo for this question, set via the `image` column on the Steps tab
+  // (a path to a file under public/images/, or a full URL) — purely decorative, blank by
+  // default, no fallback drawing (unlike the result screen's diagnosis photo).
+  if (step.image) {
+    const hero = document.createElement('img');
+    hero.className = 'step-photo';
+    hero.src = step.image;
+    hero.alt = '';
+    wrap.appendChild(hero);
+  }
+
   wrap.appendChild(el('h2', 'question', step.question));
 
   const choices = el('div', 'choices');
   for (const choice of step.choices) {
     const button = el('button', 'choice');
-    button.appendChild(iconBadge(choice.icon));
+    // Same idea as the step photo above, set via the `image` column on the Choices tab —
+    // replaces the small icon badge with a real thumbnail when present.
+    if (choice.image) {
+      const thumb = document.createElement('img');
+      thumb.className = 'choice-photo';
+      thumb.src = choice.image;
+      thumb.alt = '';
+      button.appendChild(thumb);
+    } else {
+      button.appendChild(iconBadge(choice.icon));
+    }
     button.appendChild(el('span', 'label', choice.label));
     button.addEventListener('click', () => {
       stepStack.push(stepId);
@@ -54,7 +113,7 @@ function renderStep(tree, stepId) {
     choices.appendChild(button);
   }
   wrap.appendChild(choices);
-  app.replaceChildren(wrap);
+  mount(wrap);
 }
 
 function navBackButton(label, onClick) {
@@ -75,12 +134,30 @@ function buildDiagnosisCard(tree, resultKey) {
 
   const card = el('div', 'result');
 
+  // Reserve the top slot up front — what fills it resolves async (local photo probing
+  // below tries several file extensions), so the card's element order can't depend on
+  // that resolution finishing before the rest of the card is built.
+  const media = el('div', 'media-slot');
+  card.appendChild(media);
+
   if (diagnosis.image) {
+    // An explicit URL in the Sheet always wins (e.g. pointing at a Wikimedia photo).
     const photo = document.createElement('img');
     photo.className = 'diagnosis-photo';
     photo.src = diagnosis.image;
     photo.alt = diagnosis.title;
-    card.appendChild(photo);
+    media.appendChild(photo);
+  } else {
+    // No Sheet override — try a real photo dropped in public/images/ (see that folder's
+    // README) before falling back to the drawn illustration.
+    loadLocalPhoto(media, resultKey, diagnosis.title, () => {
+      const markup = illustrationMarkup(resultKey);
+      if (markup) {
+        const illustration = el('div', 'diagnosis-illustration');
+        illustration.innerHTML = markup;
+        media.appendChild(illustration);
+      }
+    });
   }
 
   const head = el('div', 'result-head');
@@ -151,7 +228,7 @@ function renderResult(tree, resultKey) {
   restart.addEventListener('click', () => { stepStack.length = 0; renderStep(tree, tree.startStep); });
   wrap.appendChild(restart);
 
-  app.replaceChildren(wrap);
+  mount(wrap);
 }
 
 function renderHistoryList(tree) {
@@ -162,7 +239,7 @@ function renderHistoryList(tree) {
 
   if (!entries.length) {
     wrap.appendChild(el('p', 'history-empty', 'ยังไม่มีประวัติการเช็คในเครื่องนี้ ลองเช็คอาการต้นเกรวิเลียดูก่อนสิ'));
-    app.replaceChildren(wrap);
+    mount(wrap);
     return;
   }
 
@@ -205,7 +282,7 @@ function renderHistoryList(tree) {
   });
   wrap.appendChild(clearBtn);
 
-  app.replaceChildren(wrap);
+  mount(wrap);
 }
 
 function renderHistoryDetail(tree, entryId) {
@@ -253,7 +330,7 @@ function renderHistoryDetail(tree, entryId) {
   del.addEventListener('click', () => { removeEntry(entry.id); renderHistoryList(tree); });
   wrap.appendChild(del);
 
-  app.replaceChildren(wrap);
+  mount(wrap);
 }
 
 function metaIconFor(resultKey) {

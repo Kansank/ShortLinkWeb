@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="ภาพประกอบอาการ"><rect width="160" height="120" rx="16" fill="#f3ddc4"/>
+    <rect x="70" y="18" width="20" height="90" rx="6" fill="#8b5a2b"/>
+    <circle cx="78" cy="45" r="4" fill="#2b2118"/>
+    <circle cx="86" cy="68" r="4" fill="#2b2118"/>
+    <circle cx="80" cy="90" r="4" fill="#2b2118"/>
+    <path d="M60 50q10 4 12 0M56 72q12 4 14-1M62 94q10 4 12 0" stroke="#d9c99a" stroke-width="3" stroke-linecap="round" fill="none"/></svg>

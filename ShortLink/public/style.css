@@ -2,6 +2,9 @@
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; color: #18212f; background: #f4f8f7; font-family: 'Noto Sans Thai', sans-serif; }
 main { width: min(850px, calc(100% - 32px)); margin: 0 auto; padding: 72px 0; }
+.login { width: min(460px, calc(100% - 32px)); margin: 12vh auto; }
+.login h1 { margin: 4px 0 8px; font-size: 30px; }
+.login > p:not(.eyebrow) { color: #5c6979; margin: 0 0 24px; }
 .hero { max-width: 650px; margin-bottom: 40px; }.eyebrow { color: #247a6b; font: 12px 'DM Mono', monospace; letter-spacing: .12em; }.hero h1 { margin: 10px 0; font-size: clamp(34px, 6vw, 58px); line-height: 1.12; }.hero p:not(.eyebrow) { color: #5c6979; font-size: 18px; }
 .card, .links-section { background: #fff; border: 1px solid #dce6e3; border-radius: 18px; padding: 28px; box-shadow: 0 10px 30px #1644380a; }.links-section { margin-top: 22px; } h2 { margin: 0 0 18px; font-size: 20px; }
 form { display: grid; gap: 17px; } label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; } input { width: 100%; border: 1px solid #cbd7d3; border-radius: 9px; padding: 12px; font: inherit; font-weight: 400; } input:focus { outline: 3px solid #b9e8da; border-color: #247a6b; }.two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }

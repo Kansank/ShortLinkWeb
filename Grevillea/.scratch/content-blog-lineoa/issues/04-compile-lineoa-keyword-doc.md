@@ -1,5 +1,5 @@
 Type: task
-Status: open
+Status: resolved
 Blocked by: 01
 
 ## Question
@@ -14,4 +14,10 @@ Agent ทำเองได้ทั้งหมด (AFK) เมื่อ ticket
 
 ## Answer
 
-(ยังไม่ resolve — blocked by ticket 01)
+ทำ AFK ตามที่ ticket ระบุไว้ (รอ ticket 03 เสร็จก่อนแล้วค่อยใช้ลิงก์บทความจริง `/articles/:resultKey` แทน placeholder) เอกสารฉบับเต็มอยู่ที่ [lineoa-keyword-doc.md](../lineoa-keyword-doc.md) — ครอบคลุมครบทั้ง **20 อาการ** (14 เดิม + 6 ใหม่จาก ticket 01) ต่ออาการมี: ชุดคีย์เวิร์ด (คำเต็ม/คำย่อ/คำที่พิมพ์ผิดบ่อย), ข้อความตอบกลับสั้น (สรุปจาก description+careTips ที่มีอยู่แล้ว), ลิงก์บทความ (`/articles/:resultKey`), ลิงก์ Shopee (`/go/:productKey`) + ข้อความ Default (fallback) แยกต่างหาก
+
+**ข้อจำกัดที่ต้องรู้ก่อนใช้จริง:**
+- **6 อาการใหม่ยังไม่มีสินค้า Shopee ผูกในแท็บ `Products`** ของชีต (`transplant_shock`, `termites`, `natural_leaf_drop`, `iron_chlorosis`, `canker_dieback`, `pink_disease`) — ใส่ placeholder "(รอเพิ่มสินค้า Shopee)" ไว้ในเอกสาร ต้องเลือกสินค้าจริง + เพิ่มแถวในชีตก่อนใช้งานจริง (`natural_leaf_drop` ไม่ต้องมีสินค้าเลยเพราะเป็นอาการปกติไม่ต้องรักษา)
+- **ลิงก์บทความ `/articles/:resultKey` ยังไม่มีหน้าเว็บจริง** — ใช้ได้ก็ต่อเมื่อ implementation ticket ในอนาคตสร้าง `api/article.js` ตามที่ ticket 03 ตัดสินใจแล้วเท่านั้น
+- **ชุดคีย์เวิร์ดยังไม่ได้อิงจากคำถามจริง** ของผู้ใช้ในกลุ่ม LINE/Facebook (ตามที่แผนที่บันทึกไว้ใน "Not yet specified" ว่าเข้าถึงไม่ได้ในเซสชันนี้) — คัดจากป้ายตัวเลือกที่มีอยู่แล้วในแอป + คำพ้องที่คาดเดาได้เท่านั้น ควรกลับมาขยายเมื่อมีข้อมูลจริง
+- โดเมนในเอกสารเป็น placeholder `your-app.vercel.app` ตามแบบเดียวกับ README ข้อ 3 — ต้องแทนที่ด้วยโดเมนจริงก่อนใช้งาน

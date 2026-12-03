@@ -116,6 +116,11 @@ const GLYPHS = {
     <path ${STROKE} d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
     <path ${STROKE} d="M7 7l1 13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1l1-13"/>
     <path ${STROKE} d="M10 11v6M14 11v6"/>`,
+
+  pot: `<line ${STROKE} x1="6" y1="10" x2="18" y2="10"/>
+    <path ${STROKE} d="M7 10h10l-1.3 9.5a1.5 1.5 0 0 1-1.5 1.3H9.8a1.5 1.5 0 0 1-1.5-1.3L7 10z"/>
+    <path ${STROKE} d="M12 10V5"/>
+    <path ${STROKE} d="M12 7c-.2-2-1.8-3-4-3 .3 2.2 1.7 3.4 4 3z"/>`,
 };
 
 export function iconMarkup(name) {
@@ -147,6 +152,7 @@ export const RESULT_META = {
   sooty_mold: { icon: 'soot', severity: 'mild' },
   leaf_scorch: { icon: 'leafBurn', severity: 'moderate' },
   stem_borer: { icon: 'hole', severity: 'severe' },
+  transplant_shock: { icon: 'pot', severity: 'moderate' },
 };
 
 export const SEVERITY_LABEL = {

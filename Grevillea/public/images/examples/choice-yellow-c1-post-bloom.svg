@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120" role="img" aria-label="ภาพประกอบอาการ"><rect width="160" height="120" rx="16" fill="#fdf3d8"/>
+    <path d="M80 100V45" stroke="#4a7c4a" stroke-width="3" stroke-linecap="round"/>
+    <g stroke="#c65b2e" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.85">
+      <path d="M80 45c-10-8-14-18-10-26M80 45c-3-11-1-21 6-27M80 45c8-6 15-15 14-24M80 45c4-10 12-17 20-19"/>
+    </g>
+    <ellipse cx="62" cy="70" rx="16" ry="9" fill="#dba52f" transform="rotate(-18 62 70)"/>
+    <ellipse cx="98" cy="78" rx="16" ry="9" fill="#e8c65a" transform="rotate(15 98 78)"/>
+    <ellipse cx="80" cy="98" rx="15" ry="8.5" fill="#dba52f" transform="rotate(2 80 98)"/></svg>
